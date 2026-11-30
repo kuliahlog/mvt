@@ -8,6 +8,8 @@
   },
   "scripts": {
     "build:pages": "node scripts/build-pages.js",
+    "build:worker": "npm run tiles && node scripts/build-worker-assets.js",
+    "deploy:worker": "npm run build:worker && wrangler deploy",
     "tiles": "node scripts/build-tiles.js",
     "start": "node server.js"
   },
@@ -16,5 +18,8 @@
     "geojson-vt": "^4.0.2",
     "maplibre-gl": "^6.20.0",
     "vt-pbf": "^3.1.3"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
   }
 }

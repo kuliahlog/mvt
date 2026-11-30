@@ -53,30 +53,28 @@ Sebagai contoh, buka `http://localhost:3000/tiles/11/1635/1063.json`. Ringkasann
 
 ## Deployment
 
-### Backend di Render
+### Backend di Cloudflare Workers
 
-Push proyek ke GitHub dengan menyertakan `data/`, `public/`, `scripts/`, `server.js`, `package.json`, `package-lock.json`, dan workflow GitHub Actions. Buat **Web Service** di Render dan sambungkan repositori. [Panduan Express di Render](https://render.com/docs/deploy-node-express-app)
+Jalankan dari folder proyek dengan akun Cloudflare pada paket Workers Free. Perintah login membuka browser untuk autentikasi. [Panduan Cloudflare Workers](https://developers.cloudflare.com/workers/tutorials/deploy-an-express-app/)
 
-| Pengaturan | Nilai |
-| --- | --- |
-| Runtime | `Node` |
-| Build Command | `npm ci && npm run tiles` |
-| Start Command | `npm start` |
-| Variabel `MVT_HOST` | `0.0.0.0` |
-| Variabel `MVT_PORT` | `10000` |
+```sh
+npm ci
+npx wrangler login
+npm run deploy:worker
+```
 
-Setelah layanan aktif, buka `/tiles/11/1635/1063.json` pada URL Render untuk memeriksa bahwa tile sudah dihasilkan dan dapat diakses.
+Perintah deploy membuat ulang tile, menyiapkan aset, dan mengunggah backend Express ke Cloudflare. Ambil URL HTTPS `workers.dev` dari hasil deploy. Untuk memeriksa backend, buka `/tiles/11/1635/1063.json` pada URL tersebut dan cek nilai `extent` sebesar `4096`.
 
 ### Frontend di GitHub Pages
 
 1. Di **Settings → Pages**, pilih **GitHub Actions** sebagai sumber publikasi.
-2. Di **Settings → Secrets and variables → Actions → Variables**, buat repository variable `MVT_SERVER_URL` dan isi dengan URL dasar HTTPS dari Render, misalnya `https://peta-bandung.onrender.com`.
-3. Di tab **Actions**, jalankan **Deploy frontend ke GitHub Pages** melalui **Run workflow**. Workflow menjalankan `npm run build:pages` dan memublikasikan hasilnya dari `dist/`. [Workflow proyek](../.github/workflows/pages.yml) · [Panduan GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+2. Di **Settings → Secrets and variables → Actions → Variables**, buat repository variable `MVT_SERVER_URL` dan isi dengan URL dasar HTTPS `workers.dev`.
+3. Di tab **Actions**, jalankan **Deploy frontend ke GitHub Pages** melalui **Run workflow**. Workflow menjalankan `npm run build:pages` dan memublikasikan hasilnya dari `dist/`. [Workflow proyek](.github/workflows/pages.yml) · [Panduan GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-Repo bernama `peta-bandung` akan memakai alamat seperti `https://<username>.github.io/peta-bandung/`. Setelah halaman terbuka, klik salah satu fitur dan buka **Detail tile MVT** untuk mengecek bahwa data dari Render berhasil dimuat.
+Repo bernama `peta-bandung` akan memakai alamat seperti `https://<username>.github.io/peta-bandung/`. Setelah halaman terbuka, klik salah satu fitur dan buka **Detail tile MVT** untuk mengecek bahwa data dari Worker berhasil dimuat.
 
 ## Memperbarui data dan tampilan
 
-- Ubah GeoJSON di [`data/`](../data/) lalu jalankan `npm run tiles`. Jika cakupan geografis berubah, perbarui `bounds` di [`public/style.json`](../public/style.json) sebelum membuat tile lagi.
-- Atur warna dan bentuk layer lewat [`public/style.json`](../public/style.json). Kode antarmuka ada di [`public/`](../public/).
+- Ubah GeoJSON di [`data/`](data/) lalu jalankan `npm run tiles`. Jika cakupan geografis berubah, perbarui `bounds` di [`public/style.json`](public/style.json) sebelum membuat tile lagi.
+- Atur warna dan bentuk layer lewat [`public/style.json`](public/style.json). Kode antarmuka ada di [`public/`](public/).
 - Deploy ulang backend ketika data atau tile berubah. Jalankan kembali workflow GitHub Pages jika aset frontend atau `MVT_SERVER_URL` berubah.
