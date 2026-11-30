@@ -1,0 +1,77 @@
+{
+  "version": 8,
+  "name": "Peta vektor Kota Bandung",
+  "center": [107.6425, -6.9032],
+  "zoom": 11,
+  "sources": {
+    "areas": {
+      "type": "vector",
+      "tiles": ["/tiles/{z}/{x}/{y}.pbf"],
+      "scheme": "xyz",
+      "minzoom": 9,
+      "maxzoom": 14,
+      "bounds": [107.545546, -6.969499, 107.739549, -6.836883],
+      "attribution": "Batas kecamatan © <a href=\"https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_KECAMATAN_AR/MapServer/0\">BIG</a> · © <a href=\"https://www.openstreetmap.org/copyright\">kontributor OpenStreetMap</a>"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": { "background-color": "#e6eee9" }
+    },
+    {
+      "id": "areas-fill",
+      "type": "fill",
+      "source": "areas",
+      "source-layer": "areas",
+      "paint": {
+        "fill-color": "#2b9b79",
+        "fill-opacity": 0.10,
+        "fill-antialias": false
+      }
+    },
+    {
+      "id": "areas-outline",
+      "type": "line",
+      "source": "areas",
+      "source-layer": "areas",
+      "layout": { "line-join": "round" },
+      "paint": { "line-color": "#37685a", "line-width": 1.1 }
+    },
+    {
+      "id": "land-water-fill",
+      "type": "fill",
+      "source": "areas",
+      "source-layer": "land_water",
+      "paint": {
+        "fill-color": ["match", ["get", "kind"], "water", "#5697c5", "#4ba469"],
+        "fill-opacity": 0.64
+      }
+    },
+    {
+      "id": "roads-line",
+      "type": "line",
+      "source": "areas",
+      "source-layer": "roads",
+      "layout": { "line-cap": "round", "line-join": "round" },
+      "paint": {
+        "line-color": ["match", ["get", "kind"], ["motorway", "trunk"], "#ab5d28", "#ce9057"],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.7, 11, 1.3, 14, 2.6],
+        "line-opacity": 0.94
+      }
+    },
+    {
+      "id": "locations-point",
+      "type": "circle",
+      "source": "areas",
+      "source-layer": "locations",
+      "paint": {
+        "circle-color": "#225e99",
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 1.4, 11, 3.25, 14, 5.5],
+        "circle-stroke-width": 1.15,
+        "circle-stroke-color": "#fff"
+      }
+    }
+  ]
+}

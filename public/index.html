@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Peta lokasi, jalan, taman, air, dan batas kecamatan Kota Bandung dari server vector tile MVT.">
+    <title>Peta MVT · Kota Bandung</title>
+    <link rel="stylesheet" href="./vendor/maplibre/maplibre-gl.css">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell brand">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span>Peta MVT</span>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="page-heading">
+        <div>
+          <h1>Peta vektor Kota Bandung</h1>
+          <p>Klik lokasi, jalan, atau area untuk melihat detailnya.</p>
+        </div>
+        <button type="button" id="reset-map" disabled>Kembali ke area awal</button>
+      </div>
+      <div class="map-workspace">
+        <section class="map-panel" aria-label="Peta vektor Kota Bandung">
+          <div class="map-frame">
+            <div id="map"></div>
+            <p id="map-status" class="map-status" role="status">Memuat peta…</p>
+          </div>
+          <fieldset id="layer-controls" class="map-key" aria-label="Layer MVT lokal" disabled>
+            <label><input type="checkbox" value="locations" checked>Lokasi</label>
+            <label><input type="checkbox" value="roads" checked>Jalan</label>
+            <label><input type="checkbox" value="land_water" checked>Taman dan air</label>
+            <label><input type="checkbox" value="areas" checked>Batas kecamatan</label>
+            <span id="basemap-status" role="status" hidden>Peta dasar tidak tersedia.</span>
+          </fieldset>
+        </section>
+        <aside class="inspector" aria-labelledby="inspector-title">
+          <section class="inspector-section">
+            <h2 id="inspector-title">Informasi peta</h2>
+            <div aria-live="polite">
+              <p id="feature-placeholder">Belum ada fitur yang dipilih.</p>
+              <div id="feature-details" hidden>
+                <p id="feature-name" class="feature-name"></p>
+                <p id="feature-type"></p>
+                <p id="feature-code-row" hidden>Kode wilayah <span id="feature-code"></span></p>
+              </div>
+            </div>
+          </section>
+          <section class="inspector-section">
+            <label class="tile-grid-toggle">
+              <input type="checkbox" id="show-tile-grid" disabled>
+              Tampilkan grid peta
+            </label>
+            <details class="tile-inspector">
+              <summary>Detail tile MVT</summary>
+              <p id="tile-placeholder">Menunggu tile dari server…</p>
+              <div id="tile-details" hidden>
+                <p>Tile terakhir yang dimuat</p>
+                <dl class="tile-coordinates">
+                  <div><dt>z · Zoom</dt><dd id="tile-z"></dd></div>
+                  <div><dt>x · Kolom</dt><dd id="tile-x"></dd></div>
+                  <div><dt>y · Baris</dt><dd id="tile-y"></dd></div>
+                </dl>
+                <a id="tile-url" class="tile-url" download></a>
+                <p id="tile-extent"></p>
+                <ul id="tile-layers" class="tile-layers" aria-label="Jumlah fitur per layer"></ul>
+              </div>
+            </details>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "peta-mvt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:pages": "node scripts/build-pages.js",
+    "tiles": "node scripts/build-tiles.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "geojson-vt": "^4.0.2",
+    "maplibre-gl": "^6.20.0",
+    "vt-pbf": "^3.1.3"
+  }
+}
